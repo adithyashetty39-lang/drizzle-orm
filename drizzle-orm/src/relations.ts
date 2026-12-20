@@ -1628,6 +1628,7 @@ export type RelationsFilterColumns<
 > = {
 	[K in keyof TColumns]?:
 		| (TColumns[K] extends { _: { data: infer Data } } ? RelationsFieldFilter<Data>
+			: TColumns[K] extends { _: { brand: 'SQL.Aliased' | 'SQL'; type: infer Data } } ? RelationsFieldFilter<Data>
 			: RelationsFieldFilter<unknown>)
 		| EmptyFilter;
 };
@@ -1674,6 +1675,7 @@ export type TableFilterColumns<
 > = {
 	[K in keyof TColumns]?:
 		| (TColumns[K] extends { _: { data: infer Data } } ? RelationsFieldFilter<Data>
+			: TColumns[K] extends { _: { brand: 'SQL.Aliased' | 'SQL'; type: infer Data } } ? RelationsFieldFilter<Data>
 			: RelationsFieldFilter<unknown>)
 		| EmptyFilter;
 };
